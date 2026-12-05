@@ -1,0 +1,32 @@
+{
+  "version": "synthetic-v1",
+  "types": [
+    {
+      "id": "retry-exhausted",
+      "name": "重试耗尽",
+      "stage": "执行",
+      "observability": "取决于完整重试记录",
+      "cue": "最后一次尝试已结束，重试用尽且始终未成功。",
+      "checks": ["retry-outcomes"]
+    },
+    {
+      "id": "deadline-overrun",
+      "name": "结果超出总时限",
+      "stage": "执行与超时控制",
+      "observability": "取决于总时限及完成事件",
+      "cue": "操作完成时间晚于任务截止时间，产物未能在时限内被采纳。",
+      "checks": ["retry-outcomes"]
+    },
+    {
+      "id": "empty-output",
+      "name": "生成结果为空",
+      "stage": "生成",
+      "observability": "取决于生成结果与提交事件",
+      "cue": "生成已完成，且该次生成提交的结果为空。",
+      "checks": []
+    }
+  ],
+  "checks": {
+    "retry-outcomes": "按操作核对尝试顺序、最后一次结果、完成时间及过期处置。"
+  }
+}
